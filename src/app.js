@@ -13,8 +13,8 @@
     'https://raw.githubusercontent.com/YU06118/jianji-android/hot/latest.json',
     'https://cdn.jsdelivr.net/gh/YU06118/jianji-android@hot/latest.json'
   ];
-  var MODE_LABEL = { system: '跟随系统', light: '浅色', dark: '深色' };
-  var DEFAULT_SETTINGS = { mode: 'dark', accent: 'blue', budget: 600000, goal: { name: '', target: 0 } };
+  var MODE_LABEL = { dark: '深色' };
+  var DEFAULT_SETTINGS = { mode: 'dark', accent: 'lilac', budget: 600000, goal: { name: '', target: 0 } };
 
   /* ---------------- 工具 ---------------- */
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -147,15 +147,12 @@
 
   /* ---------------- 主题 ---------------- */
   function isDark() {
-    var mode = state.settings.mode;
-    if (mode === 'dark') return true;
-    if (mode === 'light') return false;
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return true;
   }
 
   function applyTheme() {
-    var dark = isDark();
-    document.documentElement.classList.toggle('theme-dark', dark);
+    var dark = true;
+    document.documentElement.classList.add('theme-dark');
     var a = JJ.ACCENTS[state.settings.accent] || JJ.ACCENTS.blue;
     var root = document.documentElement.style;
     var solid = dark ? a.solidDark : a.solidLight;
@@ -169,9 +166,9 @@
     root.setProperty('--hero-a', root.getPropertyValue('--grad-a'));
     root.setProperty('--hero-b', root.getPropertyValue('--grad-b'));
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', dark ? '#202020' : '#F5F5F7');
+    if (meta) meta.setAttribute('content', '#05030a');
     var label = $('meTheme');
-    if (label) label.textContent = MODE_LABEL[state.settings.mode];
+    if (label) label.textContent = '深色（固定）';
   }
 
   /* ---------------- 渲染：首页 ---------------- */
@@ -324,7 +321,7 @@
 
   /* ---------------- 渲染：我的 ---------------- */
   function renderMe() {
-    $('meTheme').textContent = MODE_LABEL[state.settings.mode];
+    $('meTheme').textContent = '深色（固定）';
     $('meBudget').textContent = state.settings.budget > 0 ? money(state.settings.budget) + '/月' : '未设置';
     var g = state.settings.goal;
     $('meGoal').textContent = g.target > 0 ? (g.name || '目标') + ' ' + money(g.target) : '未设置';
@@ -537,7 +534,7 @@
   function renderThemeSheet() {
     var modes = $('themeModes').children;
     for (var i = 0; i < modes.length; i++) {
-      modes[i].classList.toggle('on', modes[i].getAttribute('data-mode') === state.settings.mode);
+      modes[i].classList.toggle('on', modes[i].getAttribute('data-mode') === 'dark');
     }
     $('accentRow').innerHTML = Object.keys(JJ.ACCENTS).map(function (k) {
       var a = JJ.ACCENTS[k];
@@ -549,11 +546,7 @@
 
   function setMode(mode) {
     if (!MODE_LABEL[mode]) return;
-    state.settings.mode = mode;
-    save();
-    applyTheme();
-    renderThemeSheet();
-    renderMe();
+    toast('外观已固定为深色');
   }
 
   function setAccent(k) {
@@ -1027,12 +1020,6 @@
       if (e.key === 'Escape' && ui.sheet) closeSheet(false);
     });
 
-    if (window.matchMedia) {
-      var mq = window.matchMedia('(prefers-color-scheme: dark)');
-      var onChange = function () { if (state.settings.mode === 'system') applyTheme(); };
-      if (mq.addEventListener) mq.addEventListener('change', onChange);
-      else if (mq.addListener) mq.addListener(onChange);
-    }
   }
 
   /* ---------------- 启动 ---------------- */

@@ -7,34 +7,34 @@
 
 :root {
   /* 表面 */
-  --bg: #F5F5F7;
-  --bg-2: #EDEDF2;
-  --card: #FFFFFF;
-  --card-2: #F7F7F9;
-  --line: #E5E5EA;
-  --line-2: #D1D1D6;
+  --bg: #0b0716;
+  --bg-2: #14102a;
+  --card: #17122e;
+  --card-2: #1e1638;
+  --line: rgba(255,255,255,.08);
+  --line-2: rgba(255,255,255,.14);
   /* 文字 */
-  --ink: #242424;
-  --ink-2: #616161;
-  --ink-3: #686868;
-  --on-accent: #FFFFFF;
+  --ink: #f2f0fa;
+  --ink-2: #a9a3c4;
+  --ink-3: #8b84a6;
+  --on-accent: #ffffff;
   /* 强调（默认系统蓝，JS 会按主题覆盖） */
-  --accent: #0078D4;
-  --accent-solid: #0078D4;
-  --accent-soft: rgba(0, 120, 212, .10);
-  --accent-mist: rgba(0, 120, 212, .06);
+  --accent: #8b7be8;
+  --accent-solid: #5e4fb5;
+  --accent-soft: rgba(139,123,232,.18);
+  --accent-mist: rgba(139,123,232,.10);
   /* 渐变（白字承载面，始终用饱和色，避免浅色强调色导致对比不足） */
-  --grad-a: #0078D4;
-  --grad-b: #005A9E;
-  --hero-a: #0078D4;
-  --hero-b: #005A9E;
+  --grad-a: #6d5bd0;
+  --grad-b: #4a3aa8;
+  --hero-a: #6d5bd0;
+  --hero-b: #4a3aa8;
   /* 语义 */
-  --mint: #0E7C3A;
-  --mint-soft: rgba(14, 124, 58, .10);
-  --amber: #9D5D00;
-  --amber-soft: rgba(157, 93, 0, .10);
-  --danger: #C42B1C;
-  --danger-soft: rgba(196, 43, 28, .10);
+  --mint: #39d0a5;
+  --mint-soft: rgba(57,208,165,.16);
+  --amber: #ffb454;
+  --amber-soft: rgba(255,180,84,.16);
+  --danger: #ff6b81;
+  --danger-soft: rgba(255,107,129,.16);
   /* 圆角 */
   --r-card: 16px;
   --r-card-lg: 22px;
@@ -42,46 +42,16 @@
   --r-ctrl: 12px;
   --r-pill: 999px;
   /* 阴影 */
-  --sh-card: 0 1px 2px rgba(0, 0, 0, .03);
-  --sh-raised: 0 10px 30px rgba(0, 0, 0, .08);
-  --sh-hero: 0 12px 30px rgba(0, 80, 160, .22);
+  --sh-card: 0 2px 8px rgba(0,0,0,.35);
+  --sh-raised: 0 12px 40px rgba(0,0,0,.45);
+  --sh-hero: 0 12px 40px rgba(0,0,0,.45);
   /* 间距 */
   --gutter: 16px;
   --gap: 12px;
   /* 动效 */
-  --dur: 280ms;
-  --ease: cubic-bezier(.16, 1, .3, 1);
+  --dur: 220ms;
+  --ease: cubic-bezier(.32,.72,0,1);
   --ease-std: cubic-bezier(.25, .1, .25, 1);
-}
-
-/* 深色：小程序硬约束「暗紫渐变」，卡片 #1D1D1F 拉开明度差 */
-.theme-dark {
-  --bg: #202020;
-  --bg-2: #2A2A2E;
-  --card: #1D1D1F;
-  --card-2: #232326;
-  --line: #3A3A3C;
-  --line-2: #545458;
-  --ink: #F5F5F5;
-  --ink-2: #C8C8C8;
-  --ink-3: #9E9E9E;
-  --accent: #4CC2FF;
-  --accent-solid: #0067BC;
-  --accent-soft: rgba(76, 194, 255, .14);
-  --accent-mist: rgba(76, 194, 255, .07);
-  --grad-a: #0067BC;
-  --grad-b: #00487F;
-  --hero-a: #0067BC;
-  --hero-b: #00406F;
-  --mint: #6CCB8F;
-  --mint-soft: rgba(108, 203, 143, .14);
-  --amber: #E8B55A;
-  --amber-soft: rgba(232, 181, 90, .14);
-  --danger: #FF7B66;
-  --danger-soft: rgba(255, 123, 102, .14);
-  --sh-card: 0 1px 2px rgba(0, 0, 0, .22);
-  --sh-raised: 0 14px 40px rgba(0, 0, 0, .5);
-  --sh-hero: 0 14px 34px rgba(0, 0, 0, .45);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -101,9 +71,8 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-.theme-dark body,
-.theme-dark .app {
-  background: linear-gradient(180deg, #2E2745 0%, #202020 100%);
+.app {
+  background: linear-gradient(180deg,#05030a 0%, #0b0716 100%);
 }
 
 input, textarea { user-select: text; -webkit-user-select: text; font-family: inherit; }
@@ -143,7 +112,7 @@ button {
 }
 .aurora .a1 { width: 260px; height: 260px; top: -90px; left: -80px; }
 .aurora .a2 { width: 220px; height: 220px; top: 30%; right: -110px; opacity: .04; }
-.theme-dark .aurora i { opacity: .16; }
+.aurora i { opacity: .16; }
 
 /* ---------------- 顶栏 ---------------- */
 .topbar {
@@ -231,7 +200,7 @@ button {
   height: 8px; border-radius: var(--r-pill); margin-top: 14px;
   background: rgba(255, 255, 255, .24); overflow: hidden; position: relative; z-index: 1;
 }
-.hero-progress i { display: block; height: 100%; border-radius: inherit; background: #fff; }
+.hero-progress i { display: block; height: 100%; border-radius: inherit; background: var(--on-accent); }
 .hero-hint { margin-top: 10px; font-size: 12px; opacity: .82; position: relative; z-index: 1; }
 
 /* 快捷入口 */
@@ -388,7 +357,7 @@ button {
   -webkit-backdrop-filter: blur(22px) saturate(180%);
   border-top: 1px solid var(--line);
 }
-.theme-dark .tabbar { background: rgba(32, 32, 32, .74); }
+.tabbar { background: rgba(20,16,40,.74); }
 .tab {
   flex: 1; height: 50px; border-radius: 14px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
@@ -539,7 +508,7 @@ button {
 .btn-danger { color: var(--danger); background: var(--danger-soft); }
 
 /* 主题弹层 */
-.theme-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 18px; }
+.theme-modes { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 8px 0 18px; }
 .theme-modes button {
   height: 62px; border-radius: var(--r-card); background: var(--bg-2);
   font-size: 13px; color: var(--ink-2);

@@ -34,7 +34,7 @@
   /* ---------- 主题色（与小程序 THEME_NAV 对齐） ---------- */
   var ACCENTS = {
     blue:   { name: '系统蓝', light: '#0078D4', dark: '#4CC2FF', solidLight: '#0078D4', solidDark: '#0067BC' },
-    lilac:  { name: '紫罗兰', light: '#6B4EFF', dark: '#B39AFF', solidLight: '#6B4EFF', solidDark: '#5B3FD6' },
+    lilac:  { name: '紫罗兰', light: '#8b7be8', dark: '#8b7be8', solidLight: '#8b7be8', solidDark: '#5e4fb5' },
     teal:   { name: '青蓝',   light: '#00809D', dark: '#4CC9E5', solidLight: '#00809D', solidDark: '#0B6377' },
     green:  { name: '森绿',   light: '#0E7C3A', dark: '#6CCB8F', solidLight: '#0E7C3A', solidDark: '#0A6B31' }
   };
