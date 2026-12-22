@@ -1,13 +1,13 @@
 {
   "version": "1.1.0",
   "base": "1.1.0/",
-  "notes": "v1.1.0：对齐小程序 1.4.0，数据契约 v3；新增标签、二级分类、回收站、搜索筛选、统计环比/日均/TOP5/热力、预算沿用上月、周期记账、年度报告长图；账单支持 csv/xlsx/xls/pdf 导入；双主题与 1.1.0 版本。",
-  "publishedAt": "2026-12-22T09:33:19.313Z",
+  "notes": "v1.1.0：对齐小程序 1.4.0，数据契约 v3；新增标签、二级分类、回收站、搜索筛选、统计环比/日均/TOP5/热力、预算沿用上月、周期记账、年度报告长图导出；账单支持 csv/xlsx/xls/pdf 导入；双主题与 1.1.0 版本。",
+  "publishedAt": "2026-12-22T09:37:25.918Z",
   "sha256": {
-    "body": "7e80c31123972639a3280143e48fd42beb89e527bb7261ee98820c1a257a6484",
+    "body": "dcdfb63b4052cdf8a6e5abd5af11aa912af28ae7e177ff6b394bf822456200a9",
     "css": "8e03bfbdce5fde46edd7776a0c299896952409ba45ca3a8b59bb21cd219e45a8",
     "core": "b6d9e94829d270ea14c144f92d9b5ccfa21982a4f90dca7d62a3fb972cae0fce",
-    "app": "279432d997d301cbbdebcc1ca6069da6f2c79d2277a4ea108d0ee97d51c1b361",
+    "app": "d5b6c8da3d4362d05f1948b32f8ecac71407e778045e70885bc6c9c475141831",
     "importer": "1c7898ba28d73b4beb4e5d9ba9cc996994a1960c565bd8227dcf29a0ece78fff"
   }
 }
