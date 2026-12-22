@@ -2,6 +2,10 @@
 node_modules/
 dist/
 
+# 临时构建目录与脚本
+.tmp-importer/
+.tmp-*.js
+
 # Rust / Tauri
 src-tauri/target/
 
