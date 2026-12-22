@@ -550,6 +550,7 @@
     $('annual-title').textContent = year + ' 年度报告';
     if (!report.hasData) {
       $('annual-body').innerHTML = emptyBlock(year + ' 年暂无账单', '有记录后这里会生成年度报告');
+      $('annual-export').hidden = true;
       return;
     }
     var maxMonth = Math.max.apply(null, report.monthly.map(function (m) { return m.expenseInCents; }));
@@ -583,6 +584,19 @@
       '<div class="section-title"><h3>大额 TOP5</h3></div>' + topRec;
 
     drawAnnualPoster(report);
+    $('annual-export').hidden = !report.hasData;
+  }
+
+  function exportAnnualPoster() {
+    var canvas = $('annual-canvas');
+    var url = canvas.toDataURL('image/png');
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'jianji-annual-' + ui.annualYear + '.png';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { a.remove(); }, 300);
+    toast('已导出长图 PNG');
   }
 
   function drawAnnualPoster(report) {
@@ -1228,6 +1242,7 @@
         else if (a === 'open-cats') openSub('categories', 'me');
         else if (a === 'open-trash') openSub('trash', 'me');
         else if (a === 'open-annual') openSub('annual', 'stats');
+        else if (a === 'annual-export') exportAnnualPoster();
         else if (a === 'open-data') { renderDataSheet(); showSheet('sheet-data'); }
         else if (a === 'open-guide') { renderGuide(); showSheet('sheet-guide'); }
         else if (a === 'open-about') { renderAbout(); showSheet('sheet-about'); }
