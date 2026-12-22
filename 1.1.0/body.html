@@ -1,0 +1,371 @@
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i></div>
+ <header class="topbar">
+  <div class="brand">
+    <div class="logo">简</div>
+    <div>
+      <b>简记</b>
+      <small id="version">v1.0.3</small>
+    </div>
+  </div>
+  <button class="icon-btn" id="btn-theme" aria-label="主题" data-tooltip="主题">
+    <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 9 9 0 0 1-9-9z"/></svg>
+  </button>
+</header>
+ <main class="views" id="views">
+  <!-- 首页 -->
+  <section class="view" id="view-home">
+    <div id="home-hero"></div>
+    <div class="quick" id="home-quick"></div>
+    <div class="section-title"><h3>支出排行</h3><span id="home-rank-month"></span></div>
+    <div class="card" id="home-rank"></div>
+    <div class="section-title"><h3>最近账单</h3></div>
+    <div id="home-list"></div>
+  </section>
+   <!-- 明细 -->
+  <section class="view hidden" id="view-detail">
+    <div class="month-bar">
+      <div class="month-nav">
+        <button id="detail-prev" aria-label="上个月">
+          <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button id="detail-next" aria-label="下个月">
+          <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <b id="detail-month"></b>
+      <button class="icon-btn" id="detail-search" aria-label="搜索" style="width:36px;height:36px">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </button>
+    </div>
+    <div class="chips" id="detail-filter"></div>
+    <div id="detail-list"></div>
+  </section>
+   <!-- 统计 -->
+  <section class="view hidden" id="view-stats">
+    <div class="month-bar">
+      <div class="month-nav">
+        <button id="stats-prev" aria-label="上个月">
+          <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button id="stats-next" aria-label="下个月">
+          <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <b id="stats-month"></b>
+      <button class="icon-btn" id="stats-report" aria-label="年度报告" style="width:36px;height:36px">
+        <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      </button>
+    </div>
+    <div class="seg" id="stats-type"></div>
+    <div id="stats-body"></div>
+  </section>
+   <!-- 我的 -->
+  <section class="view hidden" id="view-me">
+    <div class="profile">
+      <div class="avatar">简</div>
+      <div class="p-main">
+        <b>简记 · 本地账本</b>
+        <small id="me-sub"></small>
+      </div>
+    </div>
+    <div class="group" id="me-group-finance"></div>
+    <div class="group" id="me-group-manage"></div>
+    <div class="group" id="me-group-data"></div>
+    <div class="group" id="me-group-about"></div>
+  </section>
+   <!-- 搜索 -->
+  <section class="view hidden" id="view-search">
+    <div class="subview-head">
+      <button class="back" id="search-back" aria-label="返回">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <h2>搜索账单</h2>
+    </div>
+    <div class="chips" id="search-type"></div>
+    <div class="add-fields">
+      <input class="text-input" id="search-keyword" placeholder="关键字 / 分类名 / 标签" />
+      <div class="chips">
+        <input class="text-input" id="search-start" type="date" style="height:34px;width:46%" />
+        <input class="text-input" id="search-end" type="date" style="height:34px;width:46%" />
+      </div>
+      <div class="chips">
+        <input class="text-input" id="search-min" inputmode="decimal" placeholder="最小金额" style="height:34px;width:46%" />
+        <input class="text-input" id="search-max" inputmode="decimal" placeholder="最大金额" style="height:34px;width:46%" />
+      </div>
+      <div class="chips" id="search-sort"></div>
+      <div class="chips" id="search-tags"></div>
+    </div>
+    <div class="section-title"><h3>结果</h3><span id="search-summary"></span></div>
+    <div id="search-list"></div>
+  </section>
+   <!-- 回收站 -->
+  <section class="view hidden" id="view-trash">
+    <div class="subview-head">
+      <button class="back" id="trash-back" aria-label="返回">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <h2>回收站</h2>
+    </div>
+    <div class="import-hint" id="trash-hint"></div>
+    <div id="trash-list"></div>
+  </section>
+   <!-- 预算 -->
+  <section class="view hidden" id="view-budgets">
+    <div class="subview-head">
+      <button class="back" id="budgets-back" aria-label="返回">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <h2>预算</h2>
+      <button class="chip" id="budgets-copy">沿用上月</button>
+    </div>
+    <div class="month-bar">
+      <div class="month-nav">
+        <button id="budgets-prev" aria-label="上个月">
+          <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button id="budgets-next" aria-label="下个月">
+          <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <b id="budgets-month"></b>
+    </div>
+    <div id="budgets-body"></div>
+  </section>
+   <!-- 周期记账 -->
+  <section class="view hidden" id="view-recurring">
+    <div class="subview-head">
+      <button class="back" id="recurring-back" aria-label="返回">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <h2>周期记账</h2>
+      <button class="chip" id="recurring-add">新增</button>
+    </div>
+    <div id="recurring-list"></div>
+  </section>
+   <!-- 分类管理 -->
+  <section class="view hidden" id="view-categories">
+    <div class="subview-head">
+      <button class="back" id="cats-back" aria-label="返回">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <h2>分类管理</h2>
+      <button class="chip" id="cats-add">新增</button>
+    </div>
+    <div class="seg" id="cats-type"></div>
+    <div id="cats-list"></div>
+  </section>
+   <!-- 年度报告 -->
+  <section class="view hidden" id="view-annual">
+    <div class="subview-head">
+      <button class="back" id="annual-back" aria-label="返回">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <h2 id="annual-title">年度报告</h2>
+      <div class="month-nav">
+        <button id="annual-prev" aria-label="上一年">
+          <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button id="annual-next" aria-label="下一年">
+          <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="annual-body"></div>
+    <div class="section-title"><h3>长图</h3><span>可保存 / 分享</span></div>
+    <div class="card" style="display:grid;place-items:center">
+      <canvas class="report-canvas" id="annual-canvas" width="750" height="1320"></canvas>
+    </div>
+  </section>
+</main>
+ <!-- 底部导航 -->
+<nav class="tabbar" id="tabbar">
+  <button class="tab on" data-tab="home">
+    <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>
+    <span>首页</span>
+  </button>
+  <button class="tab" data-tab="detail">
+    <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+    <span>明细</span>
+  </button>
+  <button class="tab mid" data-tab="editor">
+    <span class="mid-btn">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+    </span>
+    <span>记一笔</span>
+  </button>
+  <button class="tab" data-tab="stats">
+    <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+    <span>统计</span>
+  </button>
+  <button class="tab" data-tab="me">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+    <span>我的</span>
+  </button>
+</nav>
+ <!-- 记账弹层 -->
+<div class="scrim" id="editor-scrim"></div>
+<section class="sheet" id="sheet-editor" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <div class="sheet-head">
+    <h2 id="editor-title">记一笔</h2>
+    <button class="icon-btn" id="editor-close" aria-label="关闭">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="sheet-body no-scroll">
+    <div class="seg add-type" id="editor-type"></div>
+    <div class="amount-box" id="amount-box">
+      <span class="cur">¥</span>
+      <span class="v empty" id="amount-view">0.00</span>
+    </div>
+    <div class="cat-strip" id="editor-cats"></div>
+    <div class="add-fields">
+      <input class="note-input" id="editor-note" placeholder="备注" maxlength="100" />
+      <div class="date-chips" id="editor-dates"></div>
+      <div class="tag-edit-row" id="editor-tags"></div>
+      <div class="tag-suggest" id="editor-tag-suggest"></div>
+    </div>
+  </div>
+  <div class="keypad" id="editor-keypad"></div>
+  <div class="save-wrap">
+    <div class="save-actions">
+      <button class="btn-ghost" id="editor-copy" hidden>复制为一笔</button>
+      <button class="btn-primary" id="editor-save">保存</button>
+    </div>
+    <button class="btn-ghost" id="editor-again" hidden style="margin-top:8px">保存并再记一笔</button>
+  </div>
+</section>
+ <!-- 记录详情弹层 -->
+<div class="scrim" id="detail-scrim"></div>
+<section class="sheet" id="sheet-detail" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <div class="sheet-head">
+    <h2>账单详情</h2>
+    <button class="icon-btn" id="detail-close" aria-label="关闭">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="sheet-body" id="detail-body"></div>
+  <div class="save-wrap">
+    <div class="data-actions">
+      <button class="btn-ghost" id="detail-copy">复制为一笔</button>
+      <button class="btn-ghost" id="detail-edit">编辑</button>
+    </div>
+    <button class="btn-danger btn-ghost" id="detail-delete" style="margin-top:8px">删除</button>
+  </div>
+</section>
+ <!-- 主题弹层 -->
+<div class="scrim" id="theme-scrim"></div>
+<section class="sheet" id="sheet-theme" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <div class="sheet-head">
+    <h2>外观</h2>
+    <button class="icon-btn" id="theme-close" aria-label="关闭">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="sheet-body" id="theme-body"></div>
+</section>
+ <!-- 数据弹层 -->
+<div class="scrim" id="data-scrim"></div>
+<section class="sheet" id="sheet-data" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <div class="sheet-head">
+    <h2>数据备份与恢复</h2>
+    <button class="icon-btn" id="data-close" aria-label="关闭">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="sheet-body">
+    <div class="import-hint">导出为 v3 备份 JSON，可与小程序 / 桌面端互通；导入先校验后原子写入，失败不改现有数据。</div>
+    <div class="data-actions">
+      <button class="btn-ghost" id="data-export">导出备份</button>
+      <button class="btn-ghost" id="data-import">粘贴导入</button>
+    </div>
+    <textarea class="data-area" id="data-import-text" placeholder="粘贴备份 JSON" hidden></textarea>
+    <div class="data-actions" id="data-paste-actions" hidden>
+      <button class="btn-primary" id="data-apply-paste">确认导入</button>
+    </div>
+    <div class="import-hint" style="margin-top:14px">账单导入：支持 csv / xlsx / xls / pdf，自动识别微信、支付宝表头。</div>
+    <button class="file-pick" id="bill-pick">
+      <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 20h16"/></svg>
+      选择账单文件
+    </button>
+    <div class="preview-list" id="bill-preview"></div>
+    <div class="data-actions">
+      <button class="btn-ghost" id="bill-apply" hidden>确认导入</button>
+      <button class="btn-ghost" id="bill-clear" hidden>清空预览</button>
+    </div>
+    <input type="file" id="bill-file" accept=".csv,.xlsx,.xls,.pdf" hidden />
+  </div>
+</section>
+ <!-- 使用说明弹层 -->
+<div class="scrim" id="guide-scrim"></div>
+<section class="sheet" id="sheet-guide" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <div class="sheet-head">
+    <h2>使用说明</h2>
+    <button class="icon-btn" id="guide-close" aria-label="关闭">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="sheet-body" id="guide-body"></div>
+</section>
+ <!-- 关于弹层 -->
+<div class="scrim" id="about-scrim"></div>
+<section class="sheet" id="sheet-about" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <div class="sheet-head">
+    <h2>关于</h2>
+    <button class="icon-btn" id="about-close" aria-label="关闭">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="sheet-body" id="about-body"></div>
+</section>
+ <!-- 周期记账表单弹层 -->
+<div class="scrim" id="rule-scrim"></div>
+<section class="sheet" id="sheet-rule" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <div class="sheet-head">
+    <h2 id="rule-title">新增周期记账</h2>
+    <button class="icon-btn" id="rule-close" aria-label="关闭">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="sheet-body" id="rule-body"></div>
+  <div class="save-wrap">
+    <button class="btn-primary" id="rule-save">保存</button>
+  </div>
+</section>
+ <!-- 分类表单弹层 -->
+<div class="scrim" id="cat-scrim"></div>
+<section class="sheet" id="sheet-cat" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <div class="sheet-head">
+    <h2 id="cat-title">新增分类</h2>
+    <button class="icon-btn" id="cat-close" aria-label="关闭">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="sheet-body" id="cat-body"></div>
+  <div class="save-wrap">
+    <button class="btn-primary" id="cat-save">保存</button>
+  </div>
+</section>
+ <!-- 确认弹层 -->
+<div class="scrim" id="confirm-scrim"></div>
+<section class="sheet" id="sheet-confirm" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <div class="sheet-head">
+    <h2 id="confirm-title">确认</h2>
+  </div>
+  <div class="confirm-body">
+    <p id="confirm-text"></p>
+    <div class="confirm-actions">
+      <button class="btn-ghost" id="confirm-no">取消</button>
+      <button class="btn-danger btn-ghost" id="confirm-yes">确认</button>
+    </div>
+  </div>
+</section>
+ <div class="toast" id="toast"></div>
