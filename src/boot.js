@@ -5,9 +5,9 @@
 (function () {
   'use strict';
 
-  var BUILTIN_VERSION = '1.0.3';
+  var BUILTIN_VERSION = '1.1.0';
   var HOT_KEY = 'jianji.hot.pkg.v1';
-  var PARTS = ['body', 'css', 'core', 'app'];
+  var PARTS = ['importer', 'body', 'css', 'core', 'app'];
 
   window.JJ_BUILTIN_VERSION = BUILTIN_VERSION;
   window.JJ_ACTIVE_VERSION = BUILTIN_VERSION;
@@ -32,7 +32,7 @@
   }
 
   function loadBuiltin() {
-    var list = ['core.js', 'app.js'];
+    var list = ['importer.js', 'core.js', 'app.js'];
     (function next(i) {
       if (i >= list.length) return;
       var s = document.createElement('script');
@@ -56,9 +56,9 @@
     app.innerHTML = pkg.body;
 
     try {
-      /* 热更包内 core/app 为完整源码，合并执行；版本先置位，app 启动时即可读到 */
+      /* 热更包内 importer/core/app 为完整源码，合并执行；版本先置位，app 启动时即可读到 */
       window.JJ_ACTIVE_VERSION = pkg.version;
-      (new Function(pkg.core + '\n' + pkg.app))();
+      (new Function(pkg.importer + '\n' + pkg.core + '\n' + pkg.app))();
       return true;
     } catch (e) {
       if (window.console && console.warn) console.warn('[hot] 热更脚本执行失败，回退内置版本', e);
